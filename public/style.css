@@ -11,25 +11,26 @@
   --bg-black: #050508;
   --bg-panel: #0d0d14;
   --bg-input: #020204;
-  
+
   --neon-green: #39ff14;
   --neon-green-dim: rgba(57, 255, 20, 0.3);
   --neon-green-glow: rgba(57, 255, 20, 0.15);
-  
+
   --neon-pink: #ff0055;
   --neon-pink-dim: rgba(255, 0, 85, 0.3);
   --neon-pink-glow: rgba(255, 0, 85, 0.15);
-  
+
   --neon-cyan: #00f0ff;
   --neon-cyan-dim: rgba(0, 240, 255, 0.3);
   --neon-cyan-glow: rgba(0, 240, 255, 0.15);
 
   --neon-amber: #ffb300;
   --neon-amber-dim: rgba(255, 179, 0, 0.3);
-  
-  --text-color: #d8ffd0; /* Soft green tint */
+
+  --text-color: #d8ffd0;
+  /* Soft green tint */
   --text-muted: #5e7a5a;
-  
+
   /* Retro 2.5D Physics Settings */
   --border-width: 3px;
   --border-color: #ff0055;
@@ -61,11 +62,12 @@ body::before {
   content: " ";
   display: block;
   position: fixed;
-  top: 0; left: 0; bottom: 0; right: 0;
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.25) 50%
-  );
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.25) 50%);
   background-size: 100% 4px;
   z-index: 9999;
   pointer-events: none;
@@ -76,20 +78,29 @@ body::after {
   content: " ";
   display: block;
   position: fixed;
-  top: 0; left: 0; bottom: 0; right: 0;
-  background: radial-gradient(
-    circle, 
-    rgba(0, 240, 255, 0.03) 0%, 
-    rgba(0, 0, 0, 0.4) 100%
-  );
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: radial-gradient(circle,
+      rgba(0, 240, 255, 0.03) 0%,
+      rgba(0, 0, 0, 0.4) 100%);
   z-index: 9998;
   pointer-events: none;
 }
 
 @keyframes crt-flicker {
-  0% { opacity: 0.99; }
-  50% { opacity: 0.97; }
-  100% { opacity: 0.99; }
+  0% {
+    opacity: 0.99;
+  }
+
+  50% {
+    opacity: 0.97;
+  }
+
+  100% {
+    opacity: 0.99;
+  }
 }
 
 .hidden {
@@ -105,7 +116,7 @@ body::after {
   height: 100vh;
   width: 100vw;
   padding: 8px;
-  background-image: 
+  background-image:
     linear-gradient(rgba(57, 255, 20, 0.01) 1px, transparent 1px),
     linear-gradient(90deg, rgba(57, 255, 20, 0.01) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -113,7 +124,7 @@ body::after {
 
 /* App Header */
 .app-header {
-  height: 60px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -139,7 +150,7 @@ body::after {
 
 .logo span {
   font-family: var(--font-logo);
-  font-size: 34px;
+  font-size: 40px;
   letter-spacing: 1px;
   color: #fff;
   text-shadow: 0 0 10px var(--neon-pink);
@@ -150,7 +161,7 @@ body::after {
 
 .badge {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 17px;
   font-weight: bold;
   padding: 1px 6px;
   background-color: #000;
@@ -161,7 +172,7 @@ body::after {
 }
 
 .header-desc {
-  font-size: 15px;
+  font-size: 20px;
   color: var(--neon-cyan);
   text-shadow: 0 0 3px var(--neon-cyan-glow);
   font-weight: 500;
@@ -198,13 +209,15 @@ body::after {
   transition: all 0.15s ease;
 }
 
-.sidebar-resizer:hover::after, .sidebar-resizer.resizing::after {
+.sidebar-resizer:hover::after,
+.sidebar-resizer.resizing::after {
   border-left-color: var(--neon-cyan);
   height: 60px;
   filter: drop-shadow(0 0 4px var(--neon-cyan));
 }
 
-.sidebar-resizer:hover, .sidebar-resizer.resizing {
+.sidebar-resizer:hover,
+.sidebar-resizer.resizing {
   background-color: rgba(0, 240, 255, 0.05);
 }
 
@@ -212,9 +225,9 @@ body::after {
    METADATA SIDEBAR
    ========================================================================== */
 .metadata-sidebar {
-  width: 330px;
-  min-width: 260px;
-  max-width: 550px;
+  width: 420px;
+  min-width: 360px;
+  max-width: 700px;
   background-color: var(--bg-panel);
   border: var(--border-width) solid var(--neon-pink);
   box-shadow: var(--panel-shadow);
@@ -240,7 +253,7 @@ body::after {
 
 .section-title h3 {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 21px;
   font-weight: bold;
   text-transform: uppercase;
   color: #fff;
@@ -259,7 +272,7 @@ body::after {
 
 .input-group label {
   display: block;
-  font-size: 14px;
+  font-size: 19px;
   font-weight: bold;
   text-transform: uppercase;
   color: var(--neon-cyan);
@@ -269,12 +282,12 @@ body::after {
 
 .input-group input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 17px 20px;
   background-color: var(--bg-input);
   border: 2px solid var(--text-muted);
   color: var(--neon-green);
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 21px;
   transition: all 0.15s ease;
 }
 
@@ -297,7 +310,7 @@ body::after {
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 20px;
   color: var(--text-color);
   user-select: none;
 }
@@ -305,8 +318,8 @@ body::after {
 .checkbox-container input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 32px;
+  height: 32px;
   border: 2px solid var(--text-muted);
   background-color: var(--bg-input);
   cursor: pointer;
@@ -324,7 +337,7 @@ body::after {
 .checkbox-container input[type="checkbox"]:checked::after {
   content: "■";
   color: var(--neon-green);
-  font-size: 16px;
+  font-size: 21px;
   text-shadow: 0 0 3px var(--neon-green);
 }
 
@@ -341,12 +354,12 @@ body::after {
 
 .glow-btn {
   width: 100%;
-  padding: 16px 20px;
+  padding: 21px 25px;
   background-color: var(--neon-green);
   border: 3px solid #000;
   color: #000;
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 23px;
   font-weight: 900;
   cursor: pointer;
   display: flex;
@@ -402,9 +415,9 @@ body::after {
   background-color: transparent;
   border: 2px solid var(--text-muted);
   color: var(--text-muted);
-  padding: 10px 16px;
+  padding: 15px 21px;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 20px;
   font-weight: bold;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -436,9 +449,9 @@ body::after {
   background: var(--bg-input);
   border: 2px solid var(--neon-cyan);
   color: var(--neon-cyan);
-  padding: 8px 14px;
+  padding: 13px 19px;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 19px;
   font-weight: bold;
   cursor: pointer;
   display: flex;
@@ -477,7 +490,7 @@ body::after {
   padding: 24px;
   color: var(--neon-green);
   font-family: 'Courier New', Courier, monospace;
-  font-size: 18px;
+  font-size: 23px;
   line-height: 1.6;
   text-shadow: 0 0 2px var(--neon-green-glow);
 }
@@ -548,7 +561,8 @@ body::after {
   background: rgba(0, 240, 255, 0.01);
 }
 
-.upload-zone:hover, .upload-zone.dragover {
+.upload-zone:hover,
+.upload-zone.dragover {
   border-color: var(--neon-green);
   background: rgba(57, 255, 20, 0.03);
   box-shadow: 0 0 15px var(--neon-green-glow);
@@ -560,7 +574,8 @@ body::after {
   text-shadow: 0 0 6px var(--neon-cyan-glow);
 }
 
-.upload-zone:hover .upload-icon, .upload-zone.dragover .upload-icon {
+.upload-zone:hover .upload-icon,
+.upload-zone.dragover .upload-icon {
   color: var(--neon-green);
   text-shadow: 0 0 6px var(--neon-green-glow);
 }
@@ -595,7 +610,7 @@ body::after {
 
 .files-header h5 {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 21px;
   font-weight: bold;
   text-transform: uppercase;
   color: var(--neon-cyan);
@@ -607,7 +622,7 @@ body::after {
   border: none;
   color: var(--neon-pink);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 19px;
   font-weight: bold;
   cursor: pointer;
   display: flex;
@@ -660,7 +675,7 @@ body::after {
 }
 
 .file-name {
-  font-size: 15px;
+  font-size: 20px;
   font-weight: bold;
   color: #fff;
   white-space: nowrap;
@@ -669,7 +684,7 @@ body::after {
 }
 
 .file-size {
-  font-size: 13px;
+  font-size: 18px;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -680,7 +695,8 @@ body::after {
   gap: 4px;
 }
 
-.sort-btn, .remove-btn {
+.sort-btn,
+.remove-btn {
   background: none;
   border: none;
   color: var(--text-muted);
@@ -727,8 +743,15 @@ body::after {
 }
 
 @keyframes crt-zoom {
-  from { transform: scaleY(0.01) scaleX(0); opacity: 0; }
-  to { transform: scaleY(1) scaleX(1); opacity: 1; }
+  from {
+    transform: scaleY(0.01) scaleX(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
 }
 
 .spinner {
@@ -742,7 +765,9 @@ body::after {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .spinner-card h3 {
@@ -785,8 +810,15 @@ body::after {
 }
 
 @keyframes terminal-slide {
-  from { transform: translateY(50px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .toast i {
@@ -795,7 +827,8 @@ body::after {
 }
 
 /* Disabled Action Button States */
-.sort-btn:disabled, .sort-btn[disabled] {
+.sort-btn:disabled,
+.sort-btn[disabled] {
   opacity: 0.25 !important;
   cursor: default !important;
   background: none !important;
@@ -803,4 +836,3 @@ body::after {
   box-shadow: none !important;
   transform: none !important;
 }
-

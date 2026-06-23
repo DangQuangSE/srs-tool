@@ -389,8 +389,8 @@ function showToast(message) {
       const containerRect = sidebar.parentElement.getBoundingClientRect();
       const newWidth = e.clientX - containerRect.left;
       
-      const minWidth = 260;
-      const maxWidth = 550;
+      const minWidth = 360;
+      const maxWidth = 700;
       
       if (newWidth >= minWidth && newWidth <= maxWidth) {
         sidebar.style.width = `${newWidth}px`;
