@@ -1,0 +1,14 @@
+{
+  "title": "Software Requirements Specification",
+  "subtitle": "Virtual Office Team Collaboration Platform",
+  "version": "v1.0.0",
+  "author": "Antigravity Engineering Team",
+  "date": "June 2026",
+  "output": "srs_document.docx",
+  "template": "template.docx",
+  "files": [
+    "sections/01_introduction.md",
+    "sections/02_overall_description.md",
+    "sections/03_system_features.md"
+  ]
+}

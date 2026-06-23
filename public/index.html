@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown to Word SRS Compiler</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Web App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Header Area -->
+    <header class="app-header glass">
+      <div class="logo">
+        <i class="fa-solid fa-file-word"></i>
+        <span>SRS Compiler <span class="badge">Web</span></span>
+      </div>
+      <div class="header-desc">
+        <span>Write Markdown. Download beautifully styled Word documents.</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="workspace-layout">
+      
+      <!-- Left Sidebar: Document Metadata Form -->
+      <aside class="metadata-sidebar glass">
+        <div class="section-title">
+          <i class="fa-solid fa-sliders"></i>
+          <h3>Document Metadata</h3>
+        </div>
+        
+        <form id="metadata-form" class="metadata-form">
+          <div class="input-group">
+            <label for="doc-title">Document Title</label>
+            <input type="text" id="doc-title" value="Software Requirements Specification" required>
+          </div>
+
+          <div class="input-group">
+            <label for="doc-subtitle">Subtitle / Project Name</label>
+            <input type="text" id="doc-subtitle" value="Virtual Office Collaboration Platform">
+          </div>
+
+          <div class="input-group">
+            <label for="doc-version">Version</label>
+            <input type="text" id="doc-version" value="v1.0.0" required>
+          </div>
+
+          <div class="input-group">
+            <label for="doc-author">Author / Org</label>
+            <input type="text" id="doc-author" value="Engineering Team" required>
+          </div>
+
+          <div class="input-group">
+            <label for="doc-date">Date</label>
+            <input type="text" id="doc-date" value="June 2026" required>
+          </div>
+
+          <div class="input-group">
+            <label>Export Languages</label>
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="lang-en" checked>
+                <span class="checkbox-label">English (Tiếng Anh)</span>
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" id="lang-vi">
+                <span class="checkbox-label">Vietnamese (Tiếng Việt)</span>
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <div class="action-footer">
+          <button id="compile-btn" class="glow-btn">
+            <i class="fa-solid fa-circle-nodes"></i>
+            <span>Compile to Word</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Area: Markdown Editor & Preview -->
+      <section class="editor-section glass">
+        <div class="editor-header">
+          <div class="workspace-tabs">
+            <button id="tab-editor-btn" class="workspace-tab-btn active">
+              <i class="fa-solid fa-pen-to-square"></i> Write Markdown
+            </button>
+            <button id="tab-upload-btn" class="workspace-tab-btn">
+              <i class="fa-solid fa-file-arrow-up"></i> Upload Files
+            </button>
+          </div>
+          <div class="editor-actions">
+            <button id="load-sample-btn" class="action-btn" title="Load Sample Template">
+              <i class="fa-solid fa-paste"></i> Load Sample
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-body">
+          <!-- Editor Pane -->
+          <div id="pane-editor" class="pane-content active">
+            <textarea id="markdown-editor" placeholder="Write or paste your Markdown content here...
+Support headings (#), lists (- / 1.), tables (| col |), code blocks (```), and inline elements like **bold** or `code`." spellcheck="false"></textarea>
+          </div>
+          
+          <!-- Upload Pane -->
+          <div id="pane-upload" class="pane-content">
+            <div class="upload-zone" id="upload-zone">
+              <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+              <h4>Drag & Drop Markdown Files Here</h4>
+              <p>or click to browse from your computer</p>
+              <input type="file" id="file-input" multiple accept=".md" class="hidden">
+            </div>
+            
+            <div class="selected-files-container hidden" id="files-container">
+              <div class="files-header">
+                <h5>Selected Files (<span id="file-count">0</span>)</h5>
+                <button id="clear-files-btn" class="clear-btn"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+              </div>
+              <ul class="files-list" id="files-list">
+                <!-- Selected files item list injected here -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner-card glass">
+      <div class="spinner"></div>
+      <h3>Compiling Document</h3>
+      <p>Running programmatic builder logic. Your download will start shortly...</p>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast hidden">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Document compiled successfully!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
