@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Markdown to Word SRS Compiler</title>
-  <!-- Google Fonts for premium typography -->
+  <title>Markdown to Word SRS Compiler // [TERM_ACTIVE]</title>
+  <!-- Google Fonts for Retro Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
@@ -18,13 +18,13 @@
   <div class="app-container">
     
     <!-- Header Area -->
-    <header class="app-header glass">
+    <header class="app-header">
       <div class="logo">
-        <i class="fa-solid fa-file-word"></i>
-        <span>SRS Compiler <span class="badge">Web</span></span>
+        <i class="fa-solid fa-terminal"></i>
+        <span>SRS_COMPILER <span class="badge">v1.1_sys</span></span>
       </div>
       <div class="header-desc">
-        <span>Write Markdown. Download beautifully styled Word documents.</span>
+        <span>[SYS_ACTIVE] WRITE MARKDOWN // COMPILE TO STYLED DOCX</span>
       </div>
     </header>
 
@@ -32,7 +32,7 @@
     <main class="workspace-layout">
       
       <!-- Left Sidebar: Document Metadata Form -->
-      <aside class="metadata-sidebar glass">
+      <aside class="metadata-sidebar">
         <div class="section-title">
           <i class="fa-solid fa-sliders"></i>
           <h3>Document Metadata</h3>
@@ -87,8 +87,11 @@
         </div>
       </aside>
 
+      <!-- Sidebar Resizer -->
+      <div class="sidebar-resizer" id="sidebar-resizer"></div>
+
       <!-- Right Area: Markdown Editor & Preview -->
-      <section class="editor-section glass">
+      <section class="editor-section">
         <div class="editor-header">
           <div class="workspace-tabs">
             <button id="tab-editor-btn" class="workspace-tab-btn active">
@@ -139,7 +142,7 @@ Support headings (#), lists (- / 1.), tables (| col |), code blocks (```), and i
 
   <!-- Loading Overlay -->
   <div id="loading-overlay" class="loading-overlay hidden">
-    <div class="spinner-card glass">
+    <div class="spinner-card">
       <div class="spinner"></div>
       <h3>Compiling Document</h3>
       <p>Running programmatic builder logic. Your download will start shortly...</p>

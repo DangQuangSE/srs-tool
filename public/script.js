@@ -364,3 +364,47 @@ function showToast(message) {
     toast.classList.add('hidden');
   }, 4000);
 }
+
+// ==========================================
+// SIDEBAR RESIZER DRAG LOGIC
+// ==========================================
+(function initResizer() {
+  const resizer = document.getElementById('sidebar-resizer');
+  const sidebar = document.querySelector('.metadata-sidebar');
+
+  if (resizer && sidebar) {
+    let isResizing = false;
+
+    resizer.addEventListener('mousedown', (e) => {
+      isResizing = true;
+      resizer.classList.add('resizing');
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isResizing) return;
+      
+      const containerRect = sidebar.parentElement.getBoundingClientRect();
+      const newWidth = e.clientX - containerRect.left;
+      
+      const minWidth = 260;
+      const maxWidth = 550;
+      
+      if (newWidth >= minWidth && newWidth <= maxWidth) {
+        sidebar.style.width = `${newWidth}px`;
+      }
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (isResizing) {
+        isResizing = false;
+        resizer.classList.remove('resizing');
+        document.body.style.cursor = '';
+        document.body.style.userSelect = '';
+      }
+    });
+  }
+})();
+
